@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Secret Birthday Surprise</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(to right,pink,lightblue);
+overflow:hidden;
+}
+
+/* Login */
+#login{
+margin-top:150px;
+}
+
+input{
+padding:10px;
+font-size:18px;
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+background:red;
+color:white;
+border:none;
+border-radius:10px;
+}
+
+/* Surprise hidden */
+#surprise{
+display:none;
+}
+
+h1{
+color:red;
+font-size:45px;
+}
+
+/* Slideshow */
+.slideshow{
+width:250px;
+height:300px;
+margin:auto;
+border-radius:20px;
+box-shadow:0 0 15px black;
+}
+
+/* Balloon */
+.balloon{
+width:40px;
+height:60px;
+border-radius:50%;
+position:absolute;
+bottom:-100px;
+animation:float 8s infinite;
+}
+
+@keyframes float{
+from{transform:translateY(0);}
+to{transform:translateY(-800px);}
+}
+
+/* Heart */
+.heart{
+position:absolute;
+font-size:30px;
+animation:heartMove 5s infinite;
+}
+
+@keyframes heartMove{
+from{bottom:0;}
+to{bottom:700px;}
+}
+
+/* Firework */
+.firework{
+position:absolute;
+font-size:30px;
+animation:boom 2s infinite;
+}
+
+@keyframes boom{
+0%{opacity:1;}
+100%{opacity:0; transform:scale(3);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="login">
+<h2>🔐 Enter Password</h2>
+<input type="password" id="pass">
+<br><br>
+<button onclick="check()">Open Surprise</button>
+</div>
+
+<!-- SURPRISE -->
+<div id="surprise">
+
+<h1>🎉 Happy Birthday Sona ❤️</h1>
+
+<h2 id="countdown"></h2>
+
+<p>
+HAPPY BIRTHDAY,MY SONA MY CUTIE ❤️ <br>life with you is my greatest achievement. <br>Thank you for building this beautiful life with me <br>
+I love you more than words can explain. <br>
+You Mean The World To Me💖<br>
+</p>
+
+<img id="slide" class="slideshow" src="20260207130328.JPG"width="300">
+
+<audio id="song" autoplay loop>
+<source src="birthday song 20027.m4a" type="audio/m4a">
+</audio>
+
+</div>
+
+<script>
+
+let password="soniyajit";
+
+/* PASSWORD CHECK */
+function check(){
+let p=document.getElementById("pass").value;
+
+if(p===password){
+document.getElementById("login").style.display="none";
+document.getElementById("surprise").style.display="block";
+
+startAnimation();
+startSlideshow();
+startCountdown();
+}
+else{
+alert("Wrong Password ❌");
+}
+}
+
+/* COUNTDOWN (Birthday Date Change Here) */
+function startCountdown(){
+
+let birthday=new Date("march 1 2026 00:00:00").getTime();
+
+setInterval(function(){
+
+let now=new Date().getTime();
+let diff=birthday-now;
+
+let d=Math.floor(diff/(1000*60*60*24));
+let h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+let m=Math.floor((diff%(1000*60*60))/(1000*60));
+
+document.getElementById("countdown").innerHTML=
+"Countdown: "+d+" Days "+h+" Hours "+m+" Minutes";
+
+},1000);
+
+}
+
+/* SLIDESHOW */
+let images=["20260207130328.JPG"];
+let i=0;
+
+function startSlideshow(){
+setInterval(()=>{
+i++;
+if(i>=images.length) i=0;
+document.getElementById("slide").src=images[i];
+},3000);
+}
+
+/* ANIMATION */
+function startAnimation(){
+
+/* Balloon */
+for(let i=0;i<15;i++){
+let b=document.createElement("div");
+b.className="balloon";
+b.style.left=Math.random()*100+"%";
+b.style.backgroundColor=
+"hsl("+Math.random()*360+",70%,60%)";
+document.body.appendChild(b);
+}
+
+/* Heart */
+for(let i=0;i<15;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"%";
+document.body.appendChild(h);
+}
+
+/* Fireworks */
+setInterval(()=>{
+let f=document.createElement("div");
+f.className="firework";
+f.innerHTML="🎆";
+f.style.left=Math.random()*100+"%";
+f.style.top=Math.random()*80+"%";
+document.body.appendChild(f);
+
+setTimeout(()=>f.remove(),2000);
+
+},500);
+
+}
+
+</script>
+
+</body>
+</html>
